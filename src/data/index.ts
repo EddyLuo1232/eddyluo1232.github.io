@@ -553,6 +553,15 @@ export const awardItems: AwardItem[] = [
 // Good news items
 export const goodNewsItems: NewsItem[] = [
   {
+    id: 'autoredclaw-iclr-2027',
+    date: '2026.12',
+    tag: { en: 'Paper', zh: '论文' },
+    content: {
+      en: `Our paper <em>AutoRedClaw: Automated Red-Teaming for Claw-Style Agents</em> has been accepted at <strong>ICLR 2027</strong>.`,
+      zh: `我们的论文 <em>AutoRedClaw：面向 Claw 类智能体的自动化红队测试</em> 已被 <strong>ICLR 2027</strong> 接收。`
+    }
+  },
+  {
     id: 'neurips-2026-top-reviewer',
     date: '2026.10',
     tag: { en: 'Honor', zh: '荣誉' },
@@ -867,6 +876,21 @@ export const badNewsItems: NewsItem[] = [
 // Publications
 export const publications: Publication[] = [
   {
+    id: 'autoredclaw',
+    badge: 'ICLR\'2027',
+    badgeLogo: '/images/conference/ICLR.jpeg',
+    image: '/images/publications/autoredclaw.png',
+    alt: 'AutoRedClaw pipeline overview from Figure 2',
+    authors: 'Hao Li, Tongyan Hu, <span class="highlight"><strong>Weidi Luo</strong></span>, Shanghao Shi, Xiaogeng Liu, Aiden Suh, Yulong Cao, Ning Zhang, William Yeoh, Yevgeniy Vorobeychik, Chaowei Xiao',
+    title: {
+      en: '<em>AutoRedClaw: Automated Red-Teaming for Claw-Style Agents</em>',
+      zh: '<em>AutoRedClaw：面向 Claw 类智能体的自动化红队测试</em>'
+    },
+    links: [
+      { href: 'https://arxiv.org/pdf/2610.27244', label: { en: '[Paper]', zh: '[论文]' } }
+    ]
+  },
+  {
     id: 'agentlens',
     badge: 'NeurIPS',
     badgeLogo: '/images/conference/NeurIPS.svg',
@@ -1055,6 +1079,8 @@ export const publications: Publication[] = [
       { href: 'https://github.com/IDEA-XL/G4D', label: { en: '[Code]', zh: '[代码]' } }
     ]
   },
+  // Hidden from Selected Publications to focus on AI safety.
+  /*
   {
     id: 'memory-reasoning',
     badge: 'ACL\'2025',
@@ -1071,6 +1097,8 @@ export const publications: Publication[] = [
       { href: 'https://github.com/MingyuJ666/Disentangling-Memory-and-Reasoning', label: { en: '[Code]', zh: '[代码]' } }
     ]
   },
+  */
+  /*
   {
     id: 'cosmo',
     badge: 'CIKM\'2024',
@@ -1087,7 +1115,8 @@ export const publications: Publication[] = [
       { href: 'https://osu-nlp-group.github.io/COSMO/', label: { en: '[Project Page]', zh: '[项目主页]' } },
       { href: 'https://github.com/OSU-NLP-Group/COSMO', label: { en: '[Code]', zh: '[代码]' } }
     ]
-  }
+  },
+  */
 ];
 
 // Pre-prints
