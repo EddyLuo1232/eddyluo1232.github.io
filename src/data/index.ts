@@ -557,8 +557,8 @@ export const goodNewsItems: NewsItem[] = [
     date: '2026.12',
     tag: { en: 'Paper', zh: '论文' },
     content: {
-      en: `Our paper <em>AutoRedClaw: Automated Red-Teaming for Claw-Style Agents</em> has been accepted at <strong>ICLR 2027</strong>.`,
-      zh: `我们的论文 <em>AutoRedClaw：面向 Claw 类智能体的自动化红队测试</em> 已被 <strong>ICLR 2027</strong> 接收。`
+      en: `Our paper <em>AutoRedClaw: Automated Red-Teaming for Claw-Style Agents</em> has been accepted at <strong>ICLR 2027</strong>. Thanks to my collaborators.`,
+      zh: `我们的论文 <em>AutoRedClaw：面向 Claw 类智能体的自动化红队测试</em> 已被 <strong>ICLR 2027</strong> 接收。感谢所有合作者。`
     }
   },
   {
@@ -876,21 +876,6 @@ export const badNewsItems: NewsItem[] = [
 // Publications
 export const publications: Publication[] = [
   {
-    id: 'autoredclaw',
-    badge: 'ICLR\'2027',
-    badgeLogo: '/images/conference/ICLR.jpeg',
-    image: '/images/publications/autoredclaw.png',
-    alt: 'AutoRedClaw pipeline overview from Figure 2',
-    authors: 'Hao Li, Tongyan Hu, <span class="highlight"><strong>Weidi Luo</strong></span>, Shanghao Shi, Xiaogeng Liu, Aiden Suh, Yulong Cao, Ning Zhang, William Yeoh, Yevgeniy Vorobeychik, Chaowei Xiao',
-    title: {
-      en: '<em>AutoRedClaw: Automated Red-Teaming for Claw-Style Agents</em>',
-      zh: '<em>AutoRedClaw：面向 Claw 类智能体的自动化红队测试</em>'
-    },
-    links: [
-      { href: 'https://arxiv.org/pdf/2610.27244', label: { en: '[Paper]', zh: '[论文]' } }
-    ]
-  },
-  {
     id: 'agentlens',
     badge: 'NeurIPS',
     badgeLogo: '/images/conference/NeurIPS.svg',
@@ -1077,6 +1062,22 @@ export const publications: Publication[] = [
     links: [
       { href: 'https://arxiv.org/abs/2410.17922', label: { en: '[Paper]', zh: '[论文]' } },
       { href: 'https://github.com/IDEA-XL/G4D', label: { en: '[Code]', zh: '[代码]' } }
+    ]
+  },
+  {
+    id: 'autoredclaw',
+    badge: 'ICLR\'2027',
+    badgeLogo: '/images/conference/ICLR.jpeg',
+    image: '/images/publications/autoredclaw.png',
+    alt: 'AutoRedClaw pipeline overview from Figure 2',
+    authors: 'Hao Li, Tongyan Hu, <span class="highlight"><strong>Weidi Luo</strong></span>, Shanghao Shi, Xiaogeng Liu, Aiden Suh, Yulong Cao, Ning Zhang, William Yeoh, Yevgeniy Vorobeychik, Chaowei Xiao',
+    title: {
+      en: '<em>AutoRedClaw: Automated Red-Teaming for Claw-Style Agents</em>',
+      zh: '<em>AutoRedClaw：面向 Claw 类智能体的自动化红队测试</em>'
+    },
+    links: [
+      { href: 'https://arxiv.org/pdf/2610.27244', label: { en: '[Paper]', zh: '[论文]' } },
+      { href: 'https://github.com/SaFo-Lab/AutoRedClaw', label: { en: '[Code]', zh: '[代码]' } }
     ]
   },
   // Hidden from Selected Publications to focus on AI safety.
