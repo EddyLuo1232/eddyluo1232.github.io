@@ -1093,6 +1093,22 @@ export const publications: Publication[] = [
 // Pre-prints
 export const preprints: Publication[] = [
   {
+    id: 'metagrail',
+    badge: 'Arxiv',
+    badgeLogo: '/images/conference/Arxiv.jpeg',
+    image: '/images/publications/metagrail.png',
+    alt: 'MetaGrail method overview showing the security knowledge base, foreground auditing, and background maintenance',
+    authors: '<span class="highlight"><strong>Weidi Luo</strong></span>, Tianao Song, Hao Li, Xiaogeng Liu, Zixin Rao, Qiming Zhang, Yutao Wu, Zhaorun Chen, Mengqi Liao, Jooyoung Kim, Le Guan, Ning Zhang, Bo Li, Chaowei Xiao, Zhen Xiang',
+    title: {
+      en: '<em>MetaGrail: An Agent Guardrail via Meta-Reasoning over Meta-Knowledge</em>',
+      zh: '<em>MetaGrail：基于元知识与元推理的智能体安全护栏</em>'
+    },
+    links: [
+      { href: 'https://arxiv.org/pdf/2612.28644', label: { en: '[Paper]', zh: '[论文]' } },
+      { href: 'https://eddyluo.com/MetaGrailDemo/', label: { en: '[Project Page]', zh: '[项目主页]' } }
+    ]
+  },
+  {
     id: 'foodguardbench',
     badge: 'Arxiv',
     badgeLogo: '/images/conference/Arxiv.jpeg',
