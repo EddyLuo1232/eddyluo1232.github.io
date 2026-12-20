@@ -9,6 +9,7 @@ export interface Publication {
   badgeLogoAlt?: string;
   image: string;
   alt: string;
+  video?: { src: string; preview: string };
   authors: string;
   title: {
     en: string;

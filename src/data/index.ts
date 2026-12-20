@@ -1126,8 +1126,9 @@ export const preprints: Publication[] = [
     id: 'metagrail',
     badge: 'Arxiv',
     badgeLogo: '/images/conference/Arxiv.jpeg',
-    image: '/images/publications/metagrail.png',
-    alt: 'MetaGrail method overview showing the security knowledge base, foreground auditing, and background maintenance',
+    image: '/images/publications/metagrail-video.webp',
+    alt: 'MetaGrail',
+    video: { src: '/videos/metagrail.mp4', preview: '/videos/metagrail-preview.mp4' },
     authors: '<span class="highlight"><strong>Weidi Luo</strong></span>, Tianao Song, Hao Li, Xiaogeng Liu, Zixin Rao, Qiming Zhang, Yutao Wu, Zhaorun Chen, Mengqi Liao, Jooyoung Kim, Le Guan, Ning Zhang, Bo Li, Chaowei Xiao, Zhen Xiang',
     title: {
       en: '<em>MetaGrail: An Agent Guardrail via Meta-Reasoning over Meta-Knowledge</em>',

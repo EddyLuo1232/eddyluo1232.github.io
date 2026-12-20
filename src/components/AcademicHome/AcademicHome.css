@@ -674,6 +674,75 @@ html[lang="zh-CN"] .academic-quote blockquote {
     display: block;
 }
 
+.academic-video-preview {
+    display: block;
+    position: relative;
+    width: min(100%, 280px);
+    margin-inline: auto;
+    border: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #f3f5f7;
+    cursor: pointer;
+}
+
+.academic-video-preview video,
+.academic-video-dialog video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.academic-video-preview video {
+    pointer-events: none;
+}
+
+.academic-video-preview span {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: rgb(25 35 40 / 70%);
+    color: #fff;
+}
+
+.academic-video-preview:is(:hover, :focus-visible) span {
+    background: #1266ad;
+}
+
+.academic-video-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(1120px, 94vw, calc((100dvh - 80px) * 16 / 9));
+}
+
+.academic-video-dialog::backdrop {
+    background: rgb(0 0 0 / 80%);
+}
+
+.academic-video-dialog button {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.academic-video-dialog button:focus-visible {
+    outline-color: #fff;
+    outline-offset: -4px;
+}
+
 .academic-publication-badge {
     display: inline-flex;
     align-items: center;

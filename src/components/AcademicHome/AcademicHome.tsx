@@ -123,6 +123,101 @@ const TimelineList: React.FC<{ title: string; icon: HeadingIcon; items: Timeline
   );
 };
 
+const PublicationVideo: React.FC<{
+  video: NonNullable<Publication['video']>;
+  poster: string;
+  name: string;
+}> = ({ video, poster, name }) => {
+  const { t } = useLanguage();
+  const preview = useRef<HTMLVideoElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const label = t({ en: `${name} demo`, zh: `${name} 演示视频` });
+
+  useEffect(() => {
+    const clip = preview.current;
+    const modal = dialog.current;
+    if (!clip || !modal) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    const updatePreview = () => {
+      if (visible && !modal.open && !reducedMotion.matches) {
+        // Leave the poster clickable when autoplay is disabled.
+        clip.play().catch(() => {});
+      } else {
+        clip.pause();
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePreview();
+    });
+    observer.observe(clip);
+    modal.addEventListener('close', updatePreview);
+    reducedMotion.addEventListener('change', updatePreview);
+    return () => {
+      observer.disconnect();
+      modal.removeEventListener('close', updatePreview);
+      reducedMotion.removeEventListener('change', updatePreview);
+    };
+  }, []);
+
+  const openVideo = () => {
+    preview.current?.pause();
+    dialog.current?.showModal();
+    if (player.current) player.current.currentTime = 0;
+    // Native controls remain available if the browser blocks playback.
+    player.current?.play().catch(() => {});
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        className="academic-video-preview"
+        aria-haspopup="dialog"
+        aria-label={t({ en: `Enlarge and play ${label}`, zh: `放大播放 ${label}` })}
+        onClick={openVideo}
+      >
+        <video
+          ref={preview}
+          src={video.preview}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        />
+        <span aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5" />
+          </svg>
+        </span>
+      </button>
+      <dialog
+        ref={dialog}
+        className="academic-video-dialog"
+        aria-label={label}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        onClose={() => player.current?.pause()}
+      >
+        <button
+          type="button"
+          aria-label={t({ en: 'Close video', zh: '关闭视频' })}
+          onClick={() => dialog.current?.close()}
+        >
+          ×
+        </button>
+        <video ref={player} src={video.src} poster={poster} aria-label={label} controls playsInline preload="none" />
+      </dialog>
+    </>
+  );
+};
+
 const PublicationItem: React.FC<{ publication: Publication }> = ({ publication }) => {
   const { t } = useLanguage();
   const paperLink = publication.links.find((link) => link.label.en === '[Paper]');
@@ -150,9 +245,13 @@ const PublicationItem: React.FC<{ publication: Publication }> = ({ publication }
   return (
     <article className="academic-publication">
       <div className="academic-publication-media">
-        <a className="academic-publication-image" href={paperLink?.href} target="_blank" rel="noopener noreferrer">
-          <img src={publication.image} alt={publication.alt} loading="lazy" decoding="async" />
-        </a>
+        {publication.video ? (
+          <PublicationVideo video={publication.video} poster={publication.image} name={publication.alt} />
+        ) : (
+          <a className="academic-publication-image" href={paperLink?.href} target="_blank" rel="noopener noreferrer">
+            <img src={publication.image} alt={publication.alt} loading="lazy" decoding="async" />
+          </a>
+        )}
       </div>
       <div className="academic-publication-body">
         <h3 dangerouslySetInnerHTML={{ __html: t(publication.title) }} />
